@@ -90,3 +90,11 @@ test_that("Combination of mc_code4text and labeled missing in text variable",{
   test_dat <- extractData(test)
   expect_equal(as.character(test_dat$mc_r), c(NA, "Ger", "Eng", NA, "Aus", "other", NA))
 })
+
+test_that("Combine mc and text with unchecked variable names", {
+  g <- import_DF(data.frame(mc.1 = factor(c("Ger", "other")), txt.1 = c(NA, "Eng"), stringsAsFactors = FALSE),
+                 checkVarNames = FALSE)
+  test <- collapseMC_Text(g, mc_var = "mc.1", text_var = "txt.1", mc_code4text = "other")
+  expect_true("mc.1_r" %in% namesGADS(test))
+  expect_equal(as.character(extractData(test)[["mc.1_r"]]), c("Ger", "Eng"))
+})

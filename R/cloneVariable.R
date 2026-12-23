@@ -37,13 +37,14 @@ cloneVariable.GADSdat <- function(GADSdat, varName, new_varName, label_suffix = 
   ## such an extension is postponed.
   ##</Note>
 
-  dat_only <- GADSdat$dat
-  dat_only[[new_varName]] <- dat_only[[varName]]
-
-  suppressMessages(GADSdat2 <- updateMeta(GADSdat, newDat = dat_only, checkVarNames = checkVarName))
   if(checkVarName) {
     new_varName <- checkVarNames(new_varName)
   }
+
+  dat_only <- GADSdat$dat
+  dat_only[[new_varName]] <- dat_only[[varName]]
+
+  suppressMessages(GADSdat2 <- updateMeta(GADSdat, newDat = dat_only, checkVarNames = FALSE))
   GADSdat3 <- reuseMeta(GADSdat2, varName = new_varName, other_GADSdat = GADSdat, other_varName = varName)
   GADSdat4 <- append_varLabel(GADSdat3, varName = new_varName, label_suffix = label_suffix)
 

@@ -168,3 +168,18 @@ test_that("Applying recode for multiple variables with NAs",{
   expect_equal(out$dat$v1, c(5, -99))
   expect_equal(out$dat$v2, c(6, -99))
 })
+
+test_that("Applying lookup with unchecked variable names", {
+  g <- import_DF(data.frame(v.1 = c(1, 2), v2 = c(1, 2)), checkVarNames = FALSE)
+  lu <- createLookup(g, c("v.1", "v2"))
+  lu$value_new <- c(4, 5, NA, NA)
+  suppressWarnings(out <- applyLookup(g, lu))
+  expect_equal(namesGADS(out), "v.1")
+  expect_equal(out$dat$v.1, c(4, 5))
+
+  lu_suf <- createLookup(g, "v.1")
+  lu_suf$value_new <- c(4, 5)
+  out_suf <- applyLookup(g, lu_suf, suffix = "_r")
+  expect_equal(namesGADS(out_suf), c("v.1", "v2", "v.1_r"))
+  expect_equal(out_suf$dat$v.1_r, c(4, 5))
+})

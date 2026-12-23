@@ -37,7 +37,7 @@ extractVars.GADSdat <- function(GADSdat, vars) {
   check_vars_in_GADSdat(GADSdat, vars = vars)
 
   new_dat <- GADSdat$dat[, names(GADSdat$dat) %in% vars, drop = FALSE]
-  updateMeta(GADSdat, newDat = new_dat)
+  updateMeta(GADSdat, newDat = new_dat, checkVarNames = FALSE)
 }
 
 #' @export
@@ -51,7 +51,7 @@ removeVars.GADSdat <- function(GADSdat, vars) {
   check_vars_in_GADSdat(GADSdat, vars = vars)
 
   new_dat <- GADSdat$dat[, !names(GADSdat$dat) %in% vars, drop = FALSE]
-  updateMeta(GADSdat, newDat = new_dat)
+  updateMeta(GADSdat, newDat = new_dat, checkVarNames = FALSE)
 }
 
 

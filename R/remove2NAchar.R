@@ -63,7 +63,7 @@ remove2NAchar.GADSdat <- function(GADSdat, vars, max_num = 2, na_value, na_label
     dat2[, i] <- ifelse(GADSdat$dat[, i] %in% missing_values, yes = GADSdat$dat[, i], no = dat2[, i])
   }
 
-  GADSdat_out <- updateMeta(GADSdat, dat2)
+  GADSdat_out <- updateMeta(GADSdat, dat2, checkVarNames = FALSE)
   for(i in vars[!vars %in% remove_vars]) {
     GADSdat_out <- changeValLabels(GADSdat_out, varName = i, value = na_value, valLabel = na_label)
     GADSdat_out <- changeMissings(GADSdat_out, varName = i, value = na_value, missings = "miss")

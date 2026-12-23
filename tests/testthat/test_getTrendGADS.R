@@ -98,4 +98,11 @@ test_that("Correct vSelect errors for getTrendGADS", {
                "No variables from data base 2012 selected.")
 })
 
+test_that("add_year preserves unchecked variable names", {
+  g <- import_DF(data.frame(v.1 = 1:2), checkVarNames = FALSE)
+  out <- add_year(g, 2020)
+  expect_equal(namesGADS(out), c("v.1", "year"))
+  expect_equal(out$dat$year, c(2020, 2020))
+})
+
 

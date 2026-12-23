@@ -87,5 +87,13 @@ test_that("Text variables with (partial) missing codes", {
   expect_equal(out$labels$missings, c("miss", "miss", "miss"))
 })
 
+test_that("remove2NAchar with unchecked variable names", {
+  g <- import_DF(data.frame(v.1 = 1:3, t.1 = c("a", "b", NA), t.2 = c("c", NA, NA), stringsAsFactors = FALSE),
+                 checkVarNames = FALSE)
+  out <- remove2NAchar(g, vars = c("t.1", "t.2"), max_num = 1, na_value = -99, na_label = "missing")
+  expect_equal(namesGADS(out), c("v.1", "t.1"))
+  expect_equal(out$dat$t.1, c("-99", "b", NA))
+})
+
 
 

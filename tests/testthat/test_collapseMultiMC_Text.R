@@ -156,6 +156,16 @@ test_that("Combine multi mc and text with keeping mc other as is", {
   expect_equal(as.numeric(test$dat[, c("mc3_r")]), c(0, -94, 0, 1))
 })
 
+test_that("Combine multi mc and text with unchecked variable names", {
+  mt <- import_DF(data.frame(v.1 = 1:4, mc1 = c(1, 0, 0, 0), mc2 = c(0, 1, 1, 0),
+                             t.1 = c(NA, "Eng", "Aus", "Ger"), t.2 = c(NA, "Fra", NA, "Ita"),
+                             stringsAsFactors = FALSE), checkVarNames = FALSE)
+  mt <- changeVarLabels(mt, varName = c("mc1", "mc2"), varLabel = c("Eng", "other"))
+  mc_vars <- matchValues_varLabels(mt, mc_vars = c("mc1", "mc2"), values = c("Eng", "other"))
+  test <- collapseMultiMC_Text(mt, mc_vars = mc_vars, text_vars = c("t.1", "t.2"), mc_var_4text = "mc2")
+  expect_true(all(c("v.1", "t.1_r", "t.2_r") %in% namesGADS(test)))
+})
+
 
 
 

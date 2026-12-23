@@ -61,3 +61,10 @@ test_that("cronbach alpha", {
   out2 <- cronbach_alpha(dat[, paste0("it", 1:3)])
   expect_equal(out2, 0)
 })
+
+test_that("calculateScale with unchecked variable names", {
+  g <- import_DF(data.frame(v.1 = c(2, 4), v2 = c(4, 6)), checkVarNames = FALSE)
+  out <- calculateScale(g, items = c("v.1", "v2"), scale = "sc")
+  expect_equal(namesGADS(out), c("v.1", "v2", "sc"))
+  expect_equal(out$dat$sc, c(3, 5))
+})

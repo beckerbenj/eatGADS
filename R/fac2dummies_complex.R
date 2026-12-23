@@ -58,7 +58,7 @@ fac2dummies_complex.GADSdat <- function(GADSdat, var) {
     new_dat[, single_dummie] <- ifelse(new_dat[, var] == single_level, yes = 1,
                                        no = ifelse(new_dat[, var] %in% all_miss_levels, yes = new_dat[, var], no = 0))
 
-    suppressMessages(GADSdat <- updateMeta(GADSdat, newDat = new_dat))
+    suppressMessages(GADSdat <- updateMeta(GADSdat, newDat = new_dat, checkVarNames = FALSE))
     new_val_label <- paste(valLabel_prefix, var_labels[var_labels$value == single_level, "valLabel"], sep = ": ")
 
     GADSdat <- changeVarLabels(GADSdat, varName = single_dummie,
