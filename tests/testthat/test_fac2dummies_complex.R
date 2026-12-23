@@ -38,4 +38,14 @@ test_that("factor 2 dummies", {
   expect_equal(out$labels$missings[8:13], rep("valid", 6))
 })
 
+test_that("factor 2 dummies complex with unchecked variable names", {
+  g <- import_DF(data.frame(v.1 = 1:6,
+                            fac = factor(c("Opt a", "Opt c, Opt b", "Opt c", "Opt b", "Opt a, Opt b", "Opt a, Opt b, Opt c"))),
+                 checkVarNames = FALSE)
+  g <- recodeGADS(g, varName = "fac", oldValues = 1:6, newValues = c(1, 12, 123, 2, 3, 23))
+  expect_message(out <- fac2dummies_complex(g, "fac"),
+                 "The following dummy variables have been created: fac_a, fac_b, fac_c")
+  expect_equal(namesGADS(out), c("v.1", "fac", "fac_a", "fac_b", "fac_c"))
+})
+
 

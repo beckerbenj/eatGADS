@@ -19,3 +19,14 @@ test_that("Extracting variables from GADSdat", {
   test2 <- extractVars(dfSAV, c("VAR1", "VAR3"))
   expect_equal(namesGADS(test2), c("VAR1", "VAR3"))
 })
+
+test_that("Extracting and removing variables with unchecked variable names", {
+  g <- import_DF(data.frame(v.1 = 1, v2 = 2), checkVarNames = FALSE)
+  out_ext <- extractVars(g, vars = "v.1")
+  expect_equal(namesGADS(out_ext), "v.1")
+  expect_equal(out_ext$dat$v.1, 1)
+
+  out_rem <- removeVars(g, vars = "v2")
+  expect_equal(namesGADS(out_rem), "v.1")
+  expect_equal(out_rem$dat$v.1, 1)
+})

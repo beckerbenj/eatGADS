@@ -33,3 +33,14 @@ test_that("Append varLabel", {
   out <- cloneVariable(dfSAV, varName = "VAR1", new_varName = "VAR1_new", label_suffix = "(recoded)")
   expect_equal(out$labels[c(8:10), 2], rep("Variable 1 (recoded)", 3))
 })
+
+test_that("Clone variable when GADSdat has unchecked variable names", {
+  g <- import_DF(data.frame(v.1 = 1:3), checkVarNames = FALSE)
+  expect_message(out <- cloneVariable(g, varName = "v.1", new_varName = "Alter", checkVarName = TRUE),
+                 "Alter has been renamed to AlterVar")
+  expect_equal(namesGADS(out), c("v.1", "AlterVar"))
+  expect_equal(out$dat$AlterVar, 1:3)
+
+  out2 <- cloneVariable(g, varName = "v.1", new_varName = "v.2", checkVarName = FALSE)
+  expect_equal(namesGADS(out2), c("v.1", "v.2"))
+})

@@ -112,7 +112,7 @@ collapseMultiMC_Text.GADSdat <- function(GADSdat, mc_vars, text_vars, mc_var_4te
   dat <- left_fill(dat, vars = new_text_vars)
   dat <- drop_empty(dat, vars = new_text_vars, miss_codes = miss_codes)
 
-  GADSdat2 <- updateMeta(GADSdat, dat)
+  GADSdat2 <- updateMeta(GADSdat, dat, checkVarNames = FALSE)
   # fix meta data for newly created variables
   for(old_varName in c(mc_vars, text_vars)) {
     new_varName <- paste0(old_varName, var_suffix)

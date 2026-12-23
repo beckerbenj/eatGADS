@@ -144,7 +144,7 @@ errors_vSelect <- function(vSelect_checked, years) {
 add_year <- function(GADSdat, year) {
   old_GADSdat <- GADSdat
   GADSdat[["dat"]][, "year"] <- year
-  GADSdat <- suppressMessages(updateMeta(old_GADSdat, GADSdat[["dat"]]))
+  GADSdat <- suppressMessages(updateMeta(old_GADSdat, GADSdat[["dat"]], checkVarNames = FALSE))
   GADSdat[["labels"]][GADSdat[["labels"]]$varName == "year", "varLabel"] <- "Trendvariable, indicating the year of the assessment"
   GADSdat
 

@@ -50,7 +50,7 @@ calculateScale.GADSdat <- function(GADSdat, items, scale, maxNA = length(items),
   # setup new variable in GADS
   dat <- GADSdat$dat
   dat[, scale] <- new_scale_narm
-  suppressMessages(GADSdat_out <- updateMeta(GADSdat, newDat = dat))
+  suppressMessages(GADSdat_out <- updateMeta(GADSdat, newDat = dat, checkVarNames = FALSE))
 
   # sort data set
   old_nam <- namesGADS(GADSdat)

@@ -58,7 +58,7 @@ collapseMC_Text.GADSdat <- function(GADSdat, mc_var, text_var, mc_code4text, var
 
   ## important for recoding: difference, is text variable has (a) missing code or (b) the missing code as string
   # if (a), other on mc stays, if (b), other on mc becomes missing
-  suppressMessages(MC_gads <- updateMeta(GADSdat, MC_dat))
+  suppressMessages(MC_gads <- updateMeta(GADSdat, MC_dat, checkVarNames = FALSE))
   MC <- extractData(MC_gads, convertMiss = TRUE, convertLabels = "character")[, 1]
   tex <- extractData(GADSdat)[[text_var]]
   MC_new <- ifelse(MC == mc_code4text | is.na(MC),
@@ -74,7 +74,7 @@ collapseMC_Text.GADSdat <- function(GADSdat, mc_var, text_var, mc_code4text, var
 
   GADSdat_dat <- GADSdat$dat
   GADSdat_dat[, mc_var_new] <- MC_new
-  GADSdat_dat2 <- updateMeta(GADSdat, GADSdat_dat)
+  GADSdat_dat2 <- updateMeta(GADSdat, GADSdat_dat, checkVarNames = FALSE)
 
   # use lookup tables
   suppressWarnings(suppressMessages(GADSdat_dat3 <- applyLookup(GADSdat_dat2, lookup = lookup_oldValues)))
@@ -83,7 +83,7 @@ collapseMC_Text.GADSdat <- function(GADSdat, mc_var, text_var, mc_code4text, var
   add_values <- GADSdat_dat3$dat[!GADSdat_dat3$dat[, mc_var_new] %in% lookup_oldValues$value_new, mc_var_new]
   add_values_df <- data.frame(add_values, stringsAsFactors = TRUE)
   names(add_values_df) <- mc_var_new
-  add_values_gads <- import_DF(add_values_df)
+  add_values_gads <- import_DF(add_values_df, checkVarNames = FALSE)
   max_old_value <- max(GADSdat$labels[GADSdat$labels$varName == mc_var & GADSdat$labels$missings == "valid", "value"])
   add_values_gads$labels$value <- add_values_gads$labels$value + max_old_value
 

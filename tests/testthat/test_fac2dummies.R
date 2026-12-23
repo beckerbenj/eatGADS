@@ -51,3 +51,11 @@ test_that("factor 2 dummies no varLabel", {
   expect_equal(out$labels$format[8:13], rep("F2.0", 6))
 })
 
+test_that("factor 2 dummies with unchecked variable names", {
+  g <- import_DF(data.frame(f.1 = factor(c("a", "b", "a"))), checkVarNames = FALSE)
+  expect_message(out <- fac2dummies(g, var = "f.1"),
+                 "The following dummy variables have been created: f.1_a, f.1_b")
+  expect_equal(namesGADS(out), c("f.1", "f.1_a", "f.1_b"))
+  expect_equal(out$dat$f.1_a, c(1, 0, 1))
+})
+
